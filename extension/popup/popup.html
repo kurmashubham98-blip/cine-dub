@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 320px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f13; color: #e4e4e7; padding: 16px; }
+    h1 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #a78bfa; letter-spacing: -0.3px; }
+    .section { margin-bottom: 14px; }
+    .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #71717a; margin-bottom: 6px; }
+    .status-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1a1a24; border-radius: 8px; font-size: 13px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .status-dot.on { background: #22c55e; box-shadow: 0 0 8px #22c55e66; }
+    .status-dot.off { background: #ef4444; box-shadow: 0 0 8px #ef444466; }
+    .select-group { display: flex; flex-direction: column; gap: 4px; }
+    select { width: 100%; padding: 8px 10px; background: #1a1a24; border: 1px solid #27272a; border-radius: 6px; color: #e4e4e7; font-size: 13px; outline: none; }
+    select:focus { border-color: #a78bfa; }
+    .toggle-group { display: flex; gap: 4px; background: #1a1a24; border-radius: 8px; padding: 3px; }
+    .toggle-btn { flex: 1; padding: 7px; text-align: center; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: #71717a; transition: all 0.15s; }
+    .toggle-btn.active { background: #a78bfa; color: #fff; }
+    .toggle-btn:not(.active):hover { color: #e4e4e7; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; color: #71717a; }
+    .info-grid span { padding: 4px 8px; background: #1a1a24; border-radius: 4px; }
+    .info-grid .value { color: #e4e4e7; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>cine-dub</h1>
+
+  <div class="section">
+    <div class="section-title">Status</div>
+    <div class="status-row">
+      <span class="status-dot off" id="statusDot"></span>
+      <span id="statusText">Disconnected</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Voice Mode</div>
+    <div class="toggle-group" id="voiceMode">
+      <button class="toggle-btn active" data-mode="fidelity">Fidelity</button>
+      <button class="toggle-btn" data-mode="speed">Speed</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Languages</div>
+    <div class="select-group">
+      <select id="srcLang">
+        <option value="auto">Auto Detect</option>
+        <option value="en" selected>English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="zh">Chinese</option>
+        <option value="ru">Russian</option>
+        <option value="pt">Portuguese</option>
+        <option value="it">Italian</option>
+      </select>
+      <select id="tgtLang">
+        <option value="en" selected>English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="zh">Chinese</option>
+        <option value="ru">Russian</option>
+        <option value="pt">Portuguese</option>
+        <option value="it">Italian</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Backend</div>
+    <div class="info-grid">
+      <span>Device</span><span class="value" id="deviceVal">—</span>
+      <span>Engine</span><span class="value" id="engineVal">—</span>
+      <span>VRAM</span><span class="value" id="vramVal">—</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

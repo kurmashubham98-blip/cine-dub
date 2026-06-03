@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  cine-dub:
+    build: .
+    container_name: cine-dub
+    ports:
+      - "8765:8765"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY:?GROQ_API_KEY required}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:?OPENROUTER_API_KEY required}
+      - CINE_TTS_ENGINE=${CINE_TTS_ENGINE:-kokoro}
+      - CINE_LOG_LEVEL=info
+    volumes:
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
